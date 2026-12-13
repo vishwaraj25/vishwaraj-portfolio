@@ -296,3 +296,23 @@
  .productBar { font-size:12px; } .productBar>span:last-child { font-size:11px; }
  .analysis { padding:40px 22px; } .rankingFlow li { grid-template-columns:1fr; gap:12px; } .analyticColumns { grid-template-columns:1fr; gap:28px; } .finalTakeaway { font-size:27px; }
 }
+
+.page { background: var(--report-paper); color: var(--report-ink); }
+.page .body, .page .source { color: var(--report-muted); }
+.page .source { font-family: var(--font-sans); font-size: 0.83rem; }
+.page .experience > .reading { margin-inline: 0; }
+.yearHeading > span, .yearHeading small, .population span { color: var(--report-muted); }
+.attentionIntro { align-items: start; }
+.population strong { font-size: 1.85rem; }
+
+.concentrationStory, .storefront, .demoFrame { background: #102233; color: #edf2f6; }
+.concentrationStory, .demoFrame { margin-top: 1.55rem; padding: clamp(1rem, 3vw, 1.75rem); }
+.concentrationStory .focusControl { margin-top: 0; }
+.page :is(.concentrationStory, .storefront, .demoFrame) :is(.body, .source) { color: #bacddc; }
+.demoFrame .prototype { border-top: 1px solid #45627a; padding-inline: 0; }
+
+.page .rankingFlow li { border-color: var(--report-rule); }
+.page :is(.rankingFlow, .analyticColumns, .metricDefinition) p,
+.page .analysis :is(dt, dd) { color: var(--report-muted); }
+.page .metricDefinition { border: 0; border-block: 1px solid var(--report-rule); padding: 1rem 0; }
+.page .analysis .stakeholders > div { border-bottom: 1px solid var(--report-rule); }

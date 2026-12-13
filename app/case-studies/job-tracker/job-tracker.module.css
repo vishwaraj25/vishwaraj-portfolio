@@ -113,3 +113,19 @@
 
 .scopeSummary { padding-block:1.5rem; border-bottom:1px solid var(--page-border); }
 .page .scopeSummary dl { border-top:0; padding-top:0; }
+
+.page { background: var(--report-paper); --page-border: var(--report-rule); }
+.page .sec { display: block; max-width: none; padding-inline: 0; }
+.page .scopeSummary { width: min(100% - 3rem, 64rem); margin-inline: auto; }
+.page .scopeSummary .wrap { padding: 0; }
+.page .problemSequence { margin: 1.2rem 0 0; padding-left: 1.45rem; list-style: decimal; max-width: 62ch; }
+.page .problemSequence li { padding: 0.35rem 0 0.35rem 0.3rem; }
+.page .card, .page .phase { border: 0; border-top: 1px solid var(--page-border); background: transparent; border-radius: 0; padding: 1rem 0; }
+.page .card.accent { box-shadow: none; border-color: var(--page-accent); }
+.page .gates div { border-left: 0; border-top: 1px solid var(--page-border); padding: 0.7rem 0 0; }
+.page .star, .page blockquote { border-radius: 0; }
+.page .scroll { margin-top: 1.15rem; }
+.page .tbl { min-width: 27rem; margin-top: 0; }
+@media (max-width: 640px) {
+  .page .scopeSummary { width: calc(100% - 2.25rem); }
+}

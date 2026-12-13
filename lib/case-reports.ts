@@ -9,7 +9,7 @@ export const CASE_REPORTS = {
     ],
     sections: [
       ["claim-volume", "Claim volume"], ["cause-title", "Record errors"], ["journey-title", "Member journey"],
-      ["solution-title", "Try Claim Ready"], ["tradeoffs-title", "Trade-offs"],
+      ["solution-title", "Try Claim Ready"], ["experiment-title", "Experiment"], ["tradeoffs-title", "Trade-offs"],
     ],
     next: "real-racing-legacy",
   },
@@ -23,7 +23,7 @@ export const CASE_REPORTS = {
     ],
     sections: [
       ["problem", "Player impact"], ["evidence", "Evidence"], ["shutdown-timeline", "Shutdown timeline"],
-      ["legacy-garage", "Try Legacy Garage"], ["validation", "Evaluation"],
+      ["preservation-scope", "Preservation scope"], ["legacy-garage", "Try Legacy Garage"], ["validation", "Evaluation"],
     ],
     next: "steam-discovery",
   },
@@ -37,7 +37,7 @@ export const CASE_REPORTS = {
     ],
     sections: [
       ["supply-title", "Release volume"], ["attention-title", "Next Fest evidence"], ["experience-title", "Try the storefront"],
-      ["ranking-title", "Proposed ranking"], ["experiment-title", "Experiment"], ["tradeoffs-title", "Trade-offs"],
+      ["ranking-title", "Proposed ranking"], ["taste-discovery-title", "Try Taste Discovery"], ["experiment-title", "Experiment"], ["tradeoffs-title", "Trade-offs"],
     ],
     next: "job-tracker",
   },
@@ -50,9 +50,8 @@ export const CASE_REPORTS = {
       ["Proposal", "Capture applications in one click, ask users to confirm status changes, and surface pending follow-ups in one view."],
     ],
     sections: [
-      ["problem", "Problem"], ["users", "Users"], ["evidence", "Assumptions"], ["goals", "Goals"],
-      ["scope", "MVP scope"], ["status", "Status model"], ["metrics", "Metrics"], ["trust", "Trust"],
-      ["landscape", "Landscape"], ["validation", "Validation"], ["risks", "Risks"],
+      ["problem", "Problem and users"], ["evidence", "Evidence"], ["scope", "MVP requirements"],
+      ["status", "Status model"], ["validation", "Validation"], ["risks", "Risks"],
     ],
     next: "epf-claims",
   },

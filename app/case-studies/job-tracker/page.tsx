@@ -29,18 +29,15 @@ export default function JobTrackerPage() {
       </div></div>
 
       <section id="problem"><div className={c("wrap","sec")}>
-        <div><div className={c("num")}>01</div><div className={c("dot")}></div></div>
         <div>
-          <p className={c("eyebrow")}>The problem</p>
-          <h2>Every update costs effort, so the tracker decays exactly when it’s needed most.</h2>
+          <h2>Why application trackers go stale</h2>
           <p className={c("narrow")}>Job seekers applying across job boards, career pages, campus portals and email can’t keep an accurate record of applications, recruiter responses and next steps. The failure follows a predictable loop:</p>
-          <div className={c("loop")}>
-            <div>Starts a spreadsheet or Notion tracker with good intent</div>
-            <div>Volume rises; each entry is copied by hand</div>
-            <div>Status changes arrive in email, LinkedIn and portals — unlogged</div>
-            <div>The tracker goes stale and is abandoned</div>
-            <div>Follow-ups are missed; no one knows which applications are alive</div>
-          </div>
+          <ol className={s.problemSequence}>
+            <li>Start a tracker in a spreadsheet or Notion.</li>
+            <li>Copy every new application by hand as volume rises.</li>
+            <li>Miss updates scattered across email, LinkedIn, and job portals.</li>
+            <li>Lose track of open applications and overdue follow-ups.</li>
+          </ol>
           <div className={c("grid","g2")}>
             <div className={c("card")}><span className={c("tag")}>Why it matters</span>Missed follow-ups and forgotten interview steps cost real opportunities in the season when early-career candidates have the least margin for error.</div>
             <div className={c("card")}><span className={c("tag")}>Why now</span>Entry-level hiring runs across many fragmented channels, and browser extensions make low-friction capture from any job page practical.</div>
@@ -49,10 +46,8 @@ export default function JobTrackerPage() {
       </div></section>
 
       <section id="users"><div className={c("wrap","sec")}>
-        <div><div className={c("num")}>02</div><div className={c("dot")}></div></div>
         <div>
-          <p className={c("eyebrow")}>Target users</p>
-          <h2>Built first for the final-year student applying in bursts.</h2>
+          <h2>Who the MVP is for</h2>
           <div className={c("grid","g3")}>
             <div className={c("card","accent")}><span className={c("tag")}>Primary · P0</span><h3>Final-year student</h3><p className={c("small","muted")}>Applies in bursts during placement season across campus portals, job boards and career pages.</p><p className={c("small")} style={{ margin: 0 }}><b>Pain:</b> loses track of what was applied where; misses follow-ups.</p></div>
             <div className={c("card")}><span className={c("tag")}>P1</span><h3>Recent graduate</h3><p className={c("small","muted")}>Searching full-time, often for months, with higher volume and longer cycles.</p><p className={c("small")} style={{ margin: 0 }}><b>Pain:</b> stale tracker; can’t see which applications are still alive.</p></div>
@@ -63,12 +58,10 @@ export default function JobTrackerPage() {
       </div></section>
 
       <section id="evidence"><div className={c("wrap","sec")}>
-        <div><div className={c("num")}>03</div><div className={c("dot")}></div></div>
         <div>
-          <p className={c("eyebrow")}>Evidence &amp; assumptions</p>
-          <h2>The problem is real. How widespread it is, we don’t know yet.</h2>
+          <h2>Evidence and assumptions to test</h2>
           <p className={c("narrow")}>Public user discussions describe spreadsheets becoming hard to maintain, conversations scattered across platforms, and trouble knowing what needs a follow-up. These are qualitative signals — so the plan is built around testing five assumptions before building.</p>
-          <div className={c("scroll")}><table className={c("tbl")}>
+          <div className={c("scroll")} tabIndex={0} aria-label="Assumptions and research methods" role="region"><table className={c("tbl")}>
             <thead><tr><th>#</th><th>Assumption</th><th>Risk if wrong</th><th>How we test it</th></tr></thead>
             <tbody>
               <tr><td>A1</td><td>Students apply to enough roles that tracking becomes painful</td><td>No problem worth solving</td><td>Survey + 12–15 interviews</td></tr>
@@ -82,11 +75,29 @@ export default function JobTrackerPage() {
         </div>
       </div></section>
 
-      <section id="goals"><div className={c("wrap","sec")}>
-        <div><div className={c("num")}>04</div><div className={c("dot")}></div></div>
+      <section id="landscape"><div className={c("wrap","sec")}>
         <div>
-          <p className={c("eyebrow")}>Hypothesis, goals &amp; non-goals</p>
-          <h2>Reduce the effort, and the tracker stays true.</h2>
+          <h2>Where the tracker fits</h2>
+          <div className={c("scroll")} tabIndex={0} aria-label="Competitor comparison" role="region"><table className={c("tbl","plain")}>
+            <thead><tr><th>Alternative</th><th>Why users choose it</th><th>Where it falls short</th></tr></thead>
+            <tbody>
+              <tr><td>Spreadsheets / Notion</td><td>Free, flexible, familiar</td><td>Fully manual; goes stale as volume grows</td></tr>
+              <tr><td>Dedicated tracker apps</td><td>Purpose-built boards and capture</td><td>To be assessed in a teardown: effort to keep statuses current, fit for student volume, pricing</td></tr>
+              <tr><td>Job-board “My applications”</td><td>Automatic, zero effort</td><td>Covers only that one platform</td></tr>
+              <tr><td>Inbox and memory</td><td>No setup</td><td>Scattered; no view of pending actions</td></tr>
+            </tbody>
+          </table></div>
+          <div className={c("grid","g3")}>
+            <div className={c("card")}><span className={c("tag")}>Bet 1</span>A follow-up-first home — “what needs me today” — instead of a board of cards.</div>
+            <div className={c("card")}><span className={c("tag")}>Bet 2</span>Stale-status prompts keep the tracker accurate without full automation.</div>
+            <div className={c("card")}><span className={c("tag")}>Bet 3</span>Designed for placement season: bulk capture, campus portals, deadline-heavy cycles.</div>
+          </div>
+        </div>
+      </div></section>
+
+      <section id="goals"><div className={c("wrap","sec")}>
+        <div>
+          <h2>Product goals and scope limits</h2>
           <p className={c("narrow")}>If we reduce the effort to capture applications, keep statuses accurate and surface next actions, users will keep their tracker up to date — and act on more follow-ups.</p>
           <div className={c("grid","g2")}>
             <div className={c("card")}><span className={c("tag")}>Goals</span><ul>
@@ -105,26 +116,24 @@ export default function JobTrackerPage() {
       </div></section>
 
       <section id="scope"><div className={c("wrap","sec")}>
-        <div><div className={c("num")}>05</div><div className={c("dot")}></div></div>
         <div>
-          <p className={c("eyebrow")}>MVP scope</p>
-          <h2>Three workflows: capture, status, follow-up.</h2>
+          <h2>MVP requirements</h2>
           <p className={c("narrow")}>P0 items are required for the first usability test; P2 inbox suggestions are gated on assumption A4.</p>
           <div className={c("grid","g3")}>
-            <div className={c("card")}><span className={c("tag")}>Workflow 1</span><h3>Capture</h3><ul className={c("req")}>
+            <div className={c("card")}><h3>Capture</h3><ul className={c("req")}>
               <li><span>One-click save from the job page, pre-filling company, role, location, URL</span><span className={c("pill","p0")}>P0</span></li>
               <li><span>Review and edit fields before saving</span><span className={c("pill","p0")}>P0</span></li>
               <li><span>Manual “Add application” fallback</span><span className={c("pill","p0")}>P0</span></li>
               <li><span>Duplicate detection</span><span className={c("pill","p1")}>P1</span></li>
               <li><span>Import from CSV / Google Sheets</span><span className={c("pill","p1")}>P1</span></li>
               <li><span>Attach resume version and notes</span><span className={c("pill")}>P2</span></li></ul></div>
-            <div className={c("card")}><span className={c("tag")}>Workflow 2</span><h3>Status</h3><ul className={c("req")}>
+            <div className={c("card")}><h3>Status</h3><ul className={c("req")}>
               <li><span>One status per application from a fixed set</span><span className={c("pill","p0")}>P0</span></li>
               <li><span>One-click status change from list or detail</span><span className={c("pill","p0")}>P0</span></li>
               <li><span>Activity timeline per application</span><span className={c("pill","p0")}>P0</span></li>
               <li><span>Prompt to confirm stale statuses (14 days)</span><span className={c("pill","p1")}>P1</span></li>
               <li><span>Opt-in inbox that suggests changes; user confirms each</span><span className={c("pill")}>P2</span></li></ul></div>
-            <div className={c("card")}><span className={c("tag")}>Workflow 3</span><h3>Follow-up</h3><ul className={c("req")}>
+            <div className={c("card")}><h3>Follow-up</h3><ul className={c("req")}>
               <li><span>“Needs attention” view: overdue follow-ups, interviews, stale apps</span><span className={c("pill","p0")}>P0</span></li>
               <li><span>Auto-suggested follow-up date (default 7 days)</span><span className={c("pill","p0")}>P0</span></li>
               <li><span>Mark done, snooze or dismiss</span><span className={c("pill","p0")}>P0</span></li>
@@ -135,10 +144,8 @@ export default function JobTrackerPage() {
       </div></section>
 
       <section id="status"><div className={c("wrap","sec")}>
-        <div><div className={c("num")}>06</div><div className={c("dot")}></div></div>
         <div>
-          <p className={c("eyebrow")}>Status model</p>
-          <h2>Every application moves forward or closes. Only the user confirms a change.</h2>
+          <h2>Application status model</h2>
           <div className={c("flow")} role="img" aria-label="Saved, Applied, Assessment, Interviewing, Offer">
             <div className={c("st")}><b>Saved</b><small>not yet sent</small></div><div className={c("arrow")}><span>→</span></div>
             <div className={c("st")}><b>Applied</b><small>follow-up day 7</small></div><div className={c("arrow")}><span>→</span></div>
@@ -158,13 +165,11 @@ export default function JobTrackerPage() {
       </div></section>
 
       <section id="metrics"><div className={c("wrap","sec")}>
-        <div><div className={c("num")}>07</div><div className={c("dot")}></div></div>
         <div>
-          <p className={c("eyebrow")}>Success metrics</p>
-          <h2>Measure accuracy, not just activity.</h2>
+          <h2>Success metrics</h2>
           <div className={c("star")}><div><div className={c("k")}>North star</div><div className={c("v")}>Tracker accuracy</div></div>
             <p>% of open applications whose status was confirmed or updated in the last 14 days. Targets will be set after baseline research and usability testing.</p></div>
-          <div className={c("scroll")}><table className={c("tbl","plain")}>
+          <div className={c("scroll")} tabIndex={0} aria-label="Success metrics" role="region"><table className={c("tbl","plain")}>
             <thead><tr><th>Metric</th><th>Type</th><th>Definition</th></tr></thead>
             <tbody>
               <tr><td>First application tracked</td><td className={c("muted")}>Activation</td><td>% of new sign-ups who save one application within 24 hours</td></tr>
@@ -181,10 +186,8 @@ export default function JobTrackerPage() {
       </div></section>
 
       <section id="trust"><div className={c("wrap","sec")}>
-        <div><div className={c("num")}>08</div><div className={c("dot")}></div></div>
         <div>
-          <p className={c("eyebrow")}>Non-functional requirements</p>
-          <h2>Trust is the product.</h2>
+          <h2>User control and privacy</h2>
           <p className={c("narrow")}>Users are handing over their job search. The extension reads a page only when they click “Save”, and nothing runs in the background.</p>
           <div className={c("grid","g3")}>
             <div className={c("card")}><span className={c("tag")}>Privacy</span>No background browsing collection. Inbox access, if built, is opt-in, read-only, scoped to job messages, and revocable in one click.</div>
@@ -197,33 +200,9 @@ export default function JobTrackerPage() {
         </div>
       </div></section>
 
-      <section id="landscape"><div className={c("wrap","sec")}>
-        <div><div className={c("num")}>09</div><div className={c("dot")}></div></div>
-        <div>
-          <p className={c("eyebrow")}>Competitive landscape</p>
-          <h2>The wedge is accuracy over time, not more features.</h2>
-          <div className={c("scroll")}><table className={c("tbl","plain")}>
-            <thead><tr><th>Alternative</th><th>Why users choose it</th><th>Where it falls short</th></tr></thead>
-            <tbody>
-              <tr><td>Spreadsheets / Notion</td><td>Free, flexible, familiar</td><td>Fully manual; goes stale as volume grows</td></tr>
-              <tr><td>Dedicated tracker apps</td><td>Purpose-built boards and capture</td><td>To be assessed in a teardown: effort to keep statuses current, fit for student volume, pricing</td></tr>
-              <tr><td>Job-board “My applications”</td><td>Automatic, zero effort</td><td>Covers only that one platform</td></tr>
-              <tr><td>Inbox and memory</td><td>No setup</td><td>Scattered; no view of pending actions</td></tr>
-            </tbody>
-          </table></div>
-          <div className={c("grid","g3")}>
-            <div className={c("card")}><span className={c("tag")}>Bet 1</span>A follow-up-first home — “what needs me today” — instead of a board of cards.</div>
-            <div className={c("card")}><span className={c("tag")}>Bet 2</span>Stale-status prompts keep the tracker accurate without full automation.</div>
-            <div className={c("card")}><span className={c("tag")}>Bet 3</span>Designed for placement season: bulk capture, campus portals, deadline-heavy cycles.</div>
-          </div>
-        </div>
-      </div></section>
-
       <section id="validation"><div className={c("wrap","sec")}>
-        <div><div className={c("num")}>10</div><div className={c("dot")}></div></div>
         <div>
-          <p className={c("eyebrow")}>Validation plan</p>
-          <h2>Validate before building: four phases, three gates.</h2>
+          <h2>Validation plan and decision gates</h2>
           <div className={c("road")}>
             <div className={c("phase")}><span className={c("wk")}>Weeks 1–3</span><h3>Discovery</h3><ul><li>User interviews</li><li>Student survey</li><li>Competitor teardown</li></ul><div className={c("gate")}><i></i></div></div>
             <div className={c("phase")}><span className={c("wk")}>Weeks 4–6</span><h3>Prototype test</h3><ul><li>Clickable prototype</li><li>Usability sessions</li><li>Extension fake door</li></ul><div className={c("gate")}><i></i></div></div>
@@ -240,11 +219,9 @@ export default function JobTrackerPage() {
       </div></section>
 
       <section id="risks"><div className={c("wrap","sec")}>
-        <div><div className={c("num")}>11</div><div className={c("dot")}></div></div>
         <div>
-          <p className={c("eyebrow")}>Risks &amp; open questions</p>
-          <h2>What could break it, and what we’d do.</h2>
-          <div className={c("scroll")}><table className={c("tbl","plain")}>
+          <h2>Risks and open questions</h2>
+          <div className={c("scroll")} tabIndex={0} aria-label="Project risks" role="region"><table className={c("tbl","plain")}>
             <thead><tr><th>Risk</th><th>Impact</th><th>Mitigation</th></tr></thead>
             <tbody>
               <tr><td>Users won’t install an extension</td><td>High</td><td>Strong manual + CSV import fallback; test install rate early</td></tr>

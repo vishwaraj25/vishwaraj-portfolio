@@ -46,7 +46,7 @@ export function CaseReport({
         </div>
       </header>
 
-      <div className={contentClassName}>{children}</div>
+      <div className={`${styles.content} ${contentClassName}`}>{children}</div>
 
       <footer className={styles.footer}>
         <nav className={styles.inner} aria-label="Continue exploring">

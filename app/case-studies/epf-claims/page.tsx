@@ -50,8 +50,7 @@ export default function EpfClaimsPage() {
 
       <section className={s.scale} aria-labelledby="scale-title">
         <div className={s.reading}>
-          <p className={s.eyebrow}>The scale</p>
-          <h2 id="scale-title">The rate is falling. The number of rejections is not.</h2>
+          <h2 id="scale-title">Rejections rose in volume as the rate fell</h2>
           <p className={s.body}>
             EPFO has improved: the rejection rate has come down from roughly 29% in FY2021-22 to
             about 22% in FY2024-25. But claim volume grew faster than the rate fell, so more people
@@ -71,18 +70,11 @@ export default function EpfClaimsPage() {
       </section>
 
       <section className={s.cause} aria-labelledby="cause-title">
-        <div className={s.causeIntro}>
-          <div>
-            <p className={s.eyebrow}>What actually decides the outcome</p>
-            <h2 id="cause-title">These are not eligibility decisions. They are spelling.</h2>
-          </div>
-          <p className={s.population}><strong>1.74 cr</strong><span>rejections in one year</span></p>
-        </div>
+        <h2 id="cause-title">Which record errors block a claim?</h2>
 
         <p className={s.body}>
           EPFO has publicly attributed a significant share of rejections to small record errors such
-          as name mismatches and unlinked Aadhaar. The claim below currently has a clean record and
-          would be paid. Try breaking it.
+          as name mismatches and unlinked Aadhaar.
         </p>
 
         <div className={`${s.recordCheck} ${s.glass}`}>
@@ -91,8 +83,7 @@ export default function EpfClaimsPage() {
             <b>₹4,86,200</b>
           </div>
           <p className={s.recordHint}>
-            Below are five problems a real member record can have. Tick any one to apply it to this
-            claim and see the outcome change. One is enough.
+            Select a record error to see how it changes the outcome of this example claim.
           </p>
           <fieldset className={s.recordGrid}>
             <legend className={s.srOnly}>Apply a record problem to this claim to see the outcome change</legend>
@@ -151,8 +142,7 @@ export default function EpfClaimsPage() {
 
       <section className={s.journey} aria-labelledby="journey-title">
         <div className={s.reading}>
-          <p className={s.eyebrow}>What the member sees</p>
-          <h2 id="journey-title">You find out weeks later, and the message does not tell you what to fix.</h2>
+          <h2 id="journey-title">What a member sees after filing</h2>
           <p className={s.body}>
             The information needed to predict the outcome exists at the moment of filing. It is
             spent on a rejection notice instead.
@@ -248,7 +238,6 @@ export default function EpfClaimsPage() {
       <section className={s.solution} aria-labelledby="solution-title">
         <div className={s.solutionInner}>
           <div className={s.solutionIntro}>
-            <p className={s.eyebrow}>A proposed step before submission</p>
             <h2 id="solution-title">Claim Ready</h2>
             <p className={s.body}>
               Move the check that currently happens after filing to before it. Read the record, name
@@ -260,39 +249,22 @@ export default function EpfClaimsPage() {
       </section>
 
       <section className={s.analysis} aria-labelledby="logic-title">
-        <p className={s.eyebrow}>Behind the proposed experience</p>
-        <h2 id="logic-title">The same checks, run earlier and explained.</h2>
+        <h2 id="logic-title">How the pre-submission check works</h2>
         <ol className={`${s.rankingFlow} ${s.reveal}`}>
           <li><h3>Read the record</h3><p>Pull the fields a settlement already depends on: name, date of birth, bank mandate, UAN state and employer service history.</p></li>
-          <li><h3>Compare, do not judge</h3><p>Flag disagreement between sources rather than deciding eligibility. A mismatch is a data state, not a verdict on the member.</p></li>
+          <li><h3>Compare source records</h3><p>Flag disagreement between sources rather than deciding eligibility. A mismatch is a data state, not a verdict on the member.</p></li>
           <li><h3>Name the field</h3><p>Return the specific field and both values. &ldquo;Member data not matching&rdquo; is replaced by &ldquo;Aadhaar has a middle initial your EPF record does not.&rdquo;</p></li>
           <li><h3>Route to an owner</h3><p>Separate what the member can fix from what only the employer can. An exit date is not a member failure and should not be presented as one.</p></li>
           <li><h3>Gate the submission</h3><p>Let the member file once the blockers clear, so the queue receives claims that can actually be settled.</p></li>
         </ol>
         <p className={s.source}>
-          Conceptual flow. The prototype walks through illustrative record values and does not
-          connect to EPFO systems.
+          The prototype uses sample records.
         </p>
       </section>
 
-      <section className={s.analysis} aria-labelledby="hypothesis-title">
-        <h2 id="hypothesis-title">Why this may work</h2>
-        <div className={`${s.analyticColumns} ${s.reveal}`}>
-          <div>
-            <h3>The failure is knowable before the wait.</h3>
-            <p>Most of these conditions are checkable at submission time. If that is true, the rejection is a timing choice, not an information limit.</p>
-          </div>
-          <div>
-            <h3>Naming the field changes what the member can do.</h3>
-            <p>A category tells you that you failed. A field and a value tell you what to correct. The second should raise the share of second attempts that succeed.</p>
-          </div>
-        </div>
-        <p className={s.source}>Hypotheses to test, not measured outcomes.</p>
-      </section>
-
       <section className={s.analysis} aria-labelledby="experiment-title">
-        <p className={s.eyebrow}>Experiment design</p>
         <h2 id="experiment-title">Do more claims clear on the first attempt?</h2>
+        <p className={s.body} id="hypothesis-title">The test would show whether checking earlier and naming the fields to correct helps more members complete their first claim attempt.</p>
         <div className={`${s.analyticColumns} ${s.reveal}`}>
           <div><h3>Control</h3><p>Current submission flow, with the outcome communicated after adjudication.</p></div>
           <div><h3>Treatment</h3><p>Readiness check before submission, with named fields and owner routing. Assignment held stable at member level.</p></div>
@@ -310,21 +282,17 @@ export default function EpfClaimsPage() {
       </section>
 
       <section className={s.analysis} aria-labelledby="tradeoffs-title">
-        <h2 id="tradeoffs-title">The trade-offs are part of the product.</h2>
+        <h2 id="tradeoffs-title">Risks and trade-offs</h2>
         <div className={`${s.analyticColumns} ${s.reveal}`}>
           <div>
-            <h3>A gate can become a new wall.</h3>
+            <h3>Members need a way to clear blockers</h3>
             <p>Blocking submission until records agree helps only if the corrections are genuinely reachable. If an employer never responds, the member has been stopped earlier rather than helped.</p>
           </div>
           <div>
-            <h3>Fewer rejections is the wrong goal.</h3>
+            <h3>Track completed settlements</h3>
             <p>Rejections fall if fewer people file. The metric has to be settlements members actually receive, not the rejection rate on its own.</p>
           </div>
         </div>
-        <p className={s.finalTakeaway}>
-          The money was never in dispute. Only the spelling was. A system that knows which field
-          disagrees should say so before it takes twenty days to say no.
-        </p>
         <p className={s.source}>
           Independent analysis using public information only: EPFO annual reporting, EPFO public
           statements, and press coverage. No affiliation with EPFO and no access to internal data.

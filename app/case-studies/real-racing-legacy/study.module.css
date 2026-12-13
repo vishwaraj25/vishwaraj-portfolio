@@ -126,3 +126,39 @@
 .cover { width:min(100% - 3rem, 64rem); margin:0 auto; padding-top:2.5rem; }
 .cover img { display:block; width:100%; height:auto; max-height:28rem; object-fit:cover; }
 .cover figcaption { margin-top:.6rem; color:var(--muted); font-size:.875rem; }
+
+.page {
+  --ink: var(--report-ink);
+  --muted: var(--report-muted);
+  --line: var(--report-rule);
+  --red: var(--report-accent);
+  background: var(--report-paper);
+  color: var(--ink);
+}
+.page .editorialGrid, .page .lossHeadline { display: block; }
+.page .prose, .page .proseLead, .page .lossHeadline p { margin-top: 1rem; color: var(--muted); font-size: 1.06rem; }
+.page .scope, .page .evidenceBoundary { color: var(--muted) !important; }
+.page .cover { width: 100%; margin-top: 1.1rem; padding: 0; }
+.page .cover img { max-height: 20rem; object-position: center 62%; }
+.page .statRun, .page .timeline, .page .lossTrack, .page .measureRows { margin-top: 1.55rem; border-color: var(--line); }
+.page .stat { min-height: auto; padding: 1.15rem 1.15rem 1.15rem 0; border-color: var(--line); }
+.page .stat + .stat { padding-left: 1.15rem; }
+.page .stat strong { margin-top: 0; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -0.03em; }
+.page .stat svg { top: 1.2rem; right: 0.5rem; width: 0.9rem; }
+.page .timeline li { min-height: auto; padding-block: 1rem; }
+.page .timeline strong { margin-top: 0.5rem; font-size: 1.3rem; }
+.page .lossSection { min-height: auto; }
+.page .lossTrack strong { font-size: 1.15rem; letter-spacing: 0; }
+.page .lossTrack span { color: var(--report-muted); }
+.principlesHeading { margin-top: 1.6rem; font-weight: 680; }
+.page .principles { margin-top: 0.7rem; grid-template-columns: 1fr; }
+.page .principles div, .page .principles div + div { padding: 0.85rem 0; border: 0; border-top: 1px solid var(--line); }
+.page .principles h4 { font-weight: 680; }
+.page .principles p { color: var(--muted); }
+.page .conceptIntro { margin: 1rem 0 1.5rem; }
+.page .measureRows dt { color: var(--ink); }
+.page .credits { width: min(100% - 3rem, 64rem); margin-inline: auto; padding: 1.35rem 0; border-top: 0; color: var(--muted); font-size: 0.83rem; }
+.page .credits a { color: var(--report-accent); text-decoration: underline; }
+@media (max-width: 900px) {
+  .page .stat + .stat, .page .timeline li + li { padding-left: 0; }
+}

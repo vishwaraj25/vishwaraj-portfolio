@@ -363,3 +363,8 @@
  .phoneStep:hover .phone,.prototypeLayout:hover .phone,.recordRow:hover { transform:none; }
  .verdict { animation:none; }
 }
+
+.page .hero .claimFigure { margin-top: 1.5rem; }
+.page .analysis .rankingFlow li { border-radius: 0; }
+.page .metricDefinition { border: 0; border-block: 1px solid #d6d6db; border-radius: 0; padding: 1.1rem 0; box-shadow: none; background: transparent; backdrop-filter: none; }
+.page .solutionInner { max-width: none; padding-inline: 0; }
