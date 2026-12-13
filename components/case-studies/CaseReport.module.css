@@ -1,0 +1,88 @@
+.report {
+  --report-ink: #292019;
+  --report-muted: #615143;
+  --report-accent: #792e23;
+  --report-border: #d8c7b1;
+}
+
+.header, .footer {
+  background: #f6eddf;
+  color: var(--report-ink);
+}
+
+.header { border-bottom: 1px solid var(--report-border); }
+
+.inner {
+  width: min(100% - 3rem, 64rem);
+  margin-inline: auto;
+}
+
+.header .inner { padding-block: 1.35rem clamp(1.8rem, 4vw, 3rem); }
+
+.header h1 {
+  margin-top: clamp(1.2rem, 3.7vw, 2.65rem);
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(2.65rem, 6vw, 5.2rem);
+  font-weight: 540;
+  line-height: 1.03;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+
+.description {
+  margin-top: 0.82rem;
+  max-width: 62ch;
+  color: var(--report-muted);
+  font-size: clamp(1rem, 1.9vw, 1.24rem);
+  line-height: 1.55;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin-top: clamp(1.45rem, 3.25vw, 2.65rem);
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--report-border);
+}
+
+.summary dt {
+  margin-bottom: 0.35rem;
+  color: var(--report-accent);
+  font-weight: 720;
+}
+
+.summary dd { line-height: 1.58; }
+
+.contents { margin-top: 1.2rem; }
+.contents p { color: var(--report-muted); font-size: 0.84rem; font-weight: 700; }
+.contents ul { display: flex; flex-wrap: wrap; column-gap: 1.2rem; margin-top: 0.15rem; }
+
+.contents a, .returnLink, .nextLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.46rem;
+  min-height: 2.75rem;
+  color: var(--report-accent);
+  font-size: 0.93rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+}
+
+.report :is(.contents, .header, .footer) a:hover { color: #451a13; text-decoration-thickness: 2px; }
+.report :is(.contents, .header, .footer) a:focus-visible { outline: 2px solid var(--report-accent); outline-offset: 3px; }
+
+.report :is(section, h2)[id] { scroll-margin-top: 1.5rem; }
+
+.footer { border-top: 1px solid var(--report-border); }
+.footer .inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.5rem; padding-block: 1.25rem; }
+.nextLink span { display: grid; gap: 0.2rem; }
+.nextLink strong { color: var(--report-ink); font-weight: 700; }
+
+@media (max-width: 640px) {
+  .inner { width: calc(100% - 2.25rem); }
+  .summary { grid-template-columns: 1fr; gap: 0.8rem; }
+  .contents ul { column-gap: 0.95rem; }
+}

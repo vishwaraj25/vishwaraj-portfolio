@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { CaseReport } from "@/components/case-studies/CaseReport";
+import { ArrowRight } from "lucide-react";
 import { GameLibrary, ReleaseStory, ConcentrationStory, Storefront } from "@/components/steam/DiscoveryEvidence";
 import s from "./steam.module.css";
 
@@ -7,19 +7,12 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export default function SteamDiscoveryPage() {
   return (
-    <article className={`theme-steam ${s.page}`}>
-      <nav className={s.nav} aria-label="Case study">
-        <Link href="/#work"><ArrowLeft size={16} aria-hidden="true" /> Back to Work</Link>
-        <span>Steam Discovery</span>
-      </nav>
-
-      <header className={s.hero}>
-        <div className={s.heroCopy}><p className={s.eyebrow}>A product breakdown / Steam discovery</p>
-        <h1>Can a great game get discovered before it gets popular?</h1>
-        <p className={s.lead}>21,308 releases in 2025. During Next Fest, the top ~4% captured ~70% of estimated wishlist gains.</p></div>
+    <CaseReport caseId="steam-discovery" contentClassName={`theme-steam ${s.page}`}>
+      <section className={s.hero} aria-labelledby="catalogue-title">
+        <h2 id="catalogue-title">The Steam catalogue</h2>
         <GameLibrary />
         <p className={s.source}>SteamDB · Game covers are illustrative artwork, not the research sample.</p>
-      </header>
+      </section>
 
       <section className={s.supply} aria-labelledby="supply-title">
         <div className={s.reading}>
@@ -112,6 +105,6 @@ export default function SteamDiscoveryPage() {
         <h2 id="tradeoffs-title">The trade-offs are part of the product.</h2><div className={s.analyticColumns}><div><h3>Novelty can cost relevance.</h3><p>Exposure balancing needs quality constraints. A lesser-known game is not automatically the right game.</p></div><div><h3>More input can mean more friction.</h3><p>Keep preferences lightweight. Avoid overreacting to a single rejection or narrowing the queue too quickly.</p></div></div>
         <p className={s.finalTakeaway}>The goal is not equal attention for every game. It is a better chance for the right unfamiliar game to reach the right player.</p>
       </section>
-    </article>
+    </CaseReport>
   );
 }

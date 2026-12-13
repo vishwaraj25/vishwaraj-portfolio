@@ -2,22 +2,11 @@
    Off-white, black, silver. No hue carries meaning, so a rejection reads as
    solid black (highest emphasis, since it is the thing being counted) and a
    settled claim reads as light silver. Icons and labels state the outcome as
-   well, so colour is never the only signal.
-   Glass panels sit over a soft silver wash: without that texture behind them
-   the blur would have nothing to work against and the effect would vanish. */
+   well, so colour is never the only signal. */
 .page {
   position:relative; background:#f7f7f8; color:#0a0a0b;
   font-family:var(--font-sans); overflow:clip; -webkit-font-smoothing:antialiased;
 }
-.page::before {
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-  background:
-    radial-gradient(58% 44% at 12% 8%, #ffffff 0%, #ffffff00 62%),
-    radial-gradient(48% 38% at 88% 22%, #e3e3e8 0%, #e3e3e800 60%),
-    radial-gradient(52% 40% at 72% 82%, #dededf 0%, #dededf00 58%),
-    radial-gradient(40% 34% at 22% 68%, #ffffff 0%, #ffffff00 60%);
-}
-.page > * { position:relative; z-index:1; }
 .page h1,.page h2,.page h3,.page p { margin:0; }
 .page h1,.page h2,.page h3 { text-wrap:balance; }
 .page h1 { font-size:clamp(34px,4.4vw,56px); line-height:1.08; font-weight:600; letter-spacing:-.028em; max-width:20ch; }

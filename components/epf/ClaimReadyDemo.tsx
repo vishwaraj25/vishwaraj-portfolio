@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Building2, Check, ShieldAlert, User, X } from "lucide-react";
 import s from "@/app/case-studies/epf-claims/epf.module.css";
+import { EPF_NAME_EXAMPLE } from "@/lib/epf-example";
 
 /* A walkthrough of the proposed flow. The member record below is fixed; what
    changes is which conditions are *required*, because that is the point: the
@@ -36,8 +37,8 @@ interface Condition {
 const NAME: Condition = {
   id: "name",
   label: "Name",
-  epf: "Vishwaraj Saxena",
-  other: "Vishwaraj A Saxena",
+  epf: EPF_NAME_EXAMPLE.epf,
+  other: EPF_NAME_EXAMPLE.aadhaar,
   otherSource: "Aadhaar",
   passes: false,
   owner: "member",

@@ -1,6 +1,6 @@
-import Link from "next/link";
+import { CaseReport } from "@/components/case-studies/CaseReport";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ClaimField, RejectionTrend } from "@/components/epf/ClaimEvidence";
 import { ClaimReadyDemo } from "@/components/epf/ClaimReadyDemo";
 import s from "./epf.module.css";
@@ -23,19 +23,9 @@ const MISMATCHES = [
 
 export default function EpfClaimsPage() {
   return (
-    <article className={`theme-epf ${s.page}`}>
-      <nav className={s.nav} aria-label="Case study">
-        <Link href="/#work"><ArrowLeft size={16} aria-hidden="true" /> Back to Work</Link>
-        <span>EPF Claims</span>
-      </nav>
-
-      <header className={s.hero}>
-        <p className={s.eyebrow}>A product breakdown / EPF withdrawals</p>
-        <h1>Roughly one in five people asking for their own money is told no.</h1>
-        <p className={s.lead}>
-          In FY2024-25 members filed about <b>7.96 crore</b> EPF claims. About <b>1.74 crore</b> were
-          rejected. Almost none of that is a decision about whether you are owed the money.
-        </p>
+    <CaseReport caseId="epf-claims" contentClassName={`theme-epf ${s.page}`}>
+      <section id="claim-volume" className={s.hero} aria-labelledby="claim-volume-title">
+        <h2 id="claim-volume-title">Roughly one in five claims was rejected</h2>
         <figure className={s.claimFigure}>
           <figcaption className={s.claimLegend}>
             <span><i className={s.legendRejected} aria-hidden="true" /> Rejected claim</span>
@@ -56,7 +46,7 @@ export default function EpfClaimsPage() {
           EPFO Annual Report, FY2024-25, as reported. The rate is calculated from the published
           claims-filed and claims-rejected counts. Tiles are proportional, not one per claim.
         </p>
-      </header>
+      </section>
 
       <section className={s.scale} aria-labelledby="scale-title">
         <div className={s.reading}>
@@ -340,6 +330,6 @@ export default function EpfClaimsPage() {
           statements, and press coverage. No affiliation with EPFO and no access to internal data.
         </p>
       </section>
-    </article>
+    </CaseReport>
   );
 }

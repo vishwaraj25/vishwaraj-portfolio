@@ -4,11 +4,14 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { hasCaseReport } from "@/lib/case-reports";
 import { getChromeTheme, getThemeName, isCaseStudyRoute } from "@/lib/theme";
 
 export function Footer() {
   const pathname = usePathname();
   const c = getChromeTheme(pathname);
+
+  if (pathname === "/" || hasCaseReport(pathname)) return null;
 
   if (isCaseStudyRoute(pathname)) {
     return (

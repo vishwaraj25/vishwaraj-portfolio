@@ -1,11 +1,10 @@
+import { CaseReport } from "@/components/case-studies/CaseReport";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
+import garageImage from "@/public/rr3/legacy-garage-hero.png";
+import { ArrowUpRight } from "lucide-react";
 import { LegacyGarage } from "./legacy-garage";
 import s from "./study.module.css";
-
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
   title: "Real Racing 3: The Last Lap | Vishwaraj Saxena",
@@ -35,31 +34,15 @@ const sources = [
 
 export default function RealRacingLegacyStudy() {
   return (
-    <article className={s.page}>
-      <nav className={s.nav} aria-label="Case study navigation">
-        <Link href="/#work"><ArrowLeft size={17} /> Back to Work</Link>
-        <span>Independent product study</span>
-        <a href="#evidence">Evidence <ArrowDown size={15} /></a>
-      </nav>
-
-      <header className={s.hero}>
+    <CaseReport caseId="real-racing-legacy" contentClassName={s.page}>
+      <figure className={s.cover}>
         <Image
-          className={s.heroImage}
-          src={`${basePath}/rr3/legacy-garage-hero.png`}
-          alt="A dark archival garage with a long collection of performance cars"
-          fill
-          priority
-          sizes="100vw"
+          src={garageImage}
+          alt="An archival garage with a collection of performance cars"
+          sizes="(max-width: 1080px) 100vw, 1024px"
         />
-        <div className={s.heroScrim} />
-        <div className={s.heroContent}>
-          <p className={s.kicker}>Real Racing 3 / Live-service sunset</p>
-          <h1><span>500 million downloads.</span><br />What survives the finish line?</h1>
-          <p className={s.heroCopy}>A product study about preserving thirteen years of player identity when a mobile live service shuts down.</p>
-          <a className={s.heroLink} href="#problem">Read the case <ArrowDown size={18} /></a>
-        </div>
-        <div className={s.shutdownStamp}><span>Service status</span><strong>Offline</strong><time dateTime="2026-03-20">20.03.2026</time></div>
-      </header>
+        <figcaption>Legacy Garage concept artwork</figcaption>
+      </figure>
 
       <section id="problem" className={s.section}>
         <div className={s.sectionIndex}>01</div>
@@ -91,7 +74,7 @@ export default function RealRacingLegacyStudy() {
         <p className={s.evidenceBoundary}>These figures establish the product&apos;s reach and lifecycle. They do not reveal active-player count, purchase value lost, or sentiment at shutdown.</p>
       </section>
 
-      <section className={`${s.section} ${s.timelineSection}`}>
+      <section id="shutdown-timeline" className={`${s.section} ${s.timelineSection}`}>
         <div className={s.sectionIndex}>03</div>
         <div className={s.editorialGrid}>
           <div><p className={s.label}>The final lap</p><h2>The closure happened in two irreversible steps.</h2></div>
@@ -126,7 +109,7 @@ export default function RealRacingLegacyStudy() {
         </div>
       </section>
 
-      <section className={`${s.section} ${s.concept}`}>
+      <section id="legacy-garage" className={`${s.section} ${s.concept}`}>
         <div className={s.sectionIndex}>06</div>
         <p className={s.label}>Proposed experience</p>
         <h2>Legacy Garage</h2>
@@ -134,7 +117,7 @@ export default function RealRacingLegacyStudy() {
         <LegacyGarage />
       </section>
 
-      <section className={`${s.section} ${s.validation}`}>
+      <section id="validation" className={`${s.section} ${s.validation}`}>
         <div className={s.sectionIndex}>07</div>
         <div className={s.editorialGrid}>
           <div><p className={s.label}>Hypothesis and evaluation</p><h2>Clarity before closure can protect trust after access ends.</h2></div>
@@ -155,7 +138,6 @@ export default function RealRacingLegacyStudy() {
       <section className={s.takeaway}>
         <p className={s.label}>The takeaway</p>
         <h2>A live service can finish<br />without treating its history as disposable.</h2>
-        <Link href="/#work">Explore more work <ArrowUpRight size={19} /></Link>
       </section>
 
       <aside className={s.credits}>
@@ -163,6 +145,6 @@ export default function RealRacingLegacyStudy() {
         <p>Hero artwork is an original generated concept and does not depict licensed Real Racing 3 vehicles.</p>
         <a href="https://www.ea.com/legal/service-updates/r-z" target="_blank" rel="noreferrer">EA service updates <ArrowUpRight size={14} /></a>
       </aside>
-    </article>
+    </CaseReport>
   );
 }
