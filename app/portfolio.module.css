@@ -77,7 +77,7 @@
   padding-block: 4rem 5.5rem;
 }
 
-.titleSheet, .caseSheet, .about {
+.titleSheet, .casePaper, .about {
   position: relative;
   background: linear-gradient(125deg, #f7e4bc, #e8c793 98%);
   box-shadow: var(--sheet-shadow);
@@ -150,6 +150,8 @@
   background: #3c281b;
 }
 
+.photoTrigger img { outline: 1px solid #30281c62; }
+
 .indexCaption {
   display: flex;
   align-items: center;
@@ -190,8 +192,35 @@
 .caseSheet {
   --pin-left: 24%;
   position: relative;
-  padding: clamp(1.4rem, 3.65vw, 3.4rem);
+  isolation: isolate;
   rotate: -1.5deg;
+}
+
+.caseSheet::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0.65rem -0.7rem -0.65rem -0.55rem;
+  background: #b4854f;
+  box-shadow: 0 0.65rem 0.85rem #583c2652;
+  content: "";
+  transform: rotate(0.8deg);
+}
+
+.caseSheet::after {
+  position: absolute;
+  z-index: -1;
+  right: -0.64rem;
+  top: -0.9rem;
+  width: clamp(3rem, 7vw, 6.25rem);
+  height: 2rem;
+  background: #b4854f;
+  clip-path: polygon(0 0, 74% 0, 100% 45%, 100% 100%, 0 100%);
+  content: "";
+}
+
+.casePaper {
+  padding: clamp(1.4rem, 3.65vw, 3.4rem);
+  transform-origin: calc(var(--pin-left) + 0.38rem) 0.14rem;
 }
 
 .case:nth-of-type(even) .caseSheet { grid-column: 2; grid-row: 1; rotate: 2deg; --pin-left: 62%; }
@@ -202,7 +231,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem 0.8rem;
-  margin-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.62rem;
+  border-bottom: 1px solid #a87a494f;
   color: var(--wine);
   font-family: var(--font-mono, monospace);
   font-size: 0.73rem;
@@ -295,7 +326,7 @@
 .boardFooter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.2rem; padding-block: 3rem 1.25rem; color: #fff0ce; font-size: 0.875rem; text-shadow: 0 1px 3px #170a05; }
 
 .board :is(a, button):focus-visible { outline: 3px solid #ffbd63; outline-offset: 5px; }
-.board :is(.caseSheet, .about) :is(a, button):focus-visible { outline-color: #712a20; }
+.board .caseIndex a:focus-visible { outline-color: #ffeac7; outline-offset: -3px; }
 
 @media (max-width: 700px) {
   .layout { width: min(100% - 2.9rem, 31rem); }
@@ -328,9 +359,9 @@
   z-index: 5;
   top: 5.45rem;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0.22rem;
-  width: min(100%, 37rem);
+  width: min(100%, 50rem);
   margin: 0 auto clamp(2.2rem, 5.5vw, 4rem);
   padding: 0.29rem;
   background: #362218;
@@ -365,14 +396,99 @@
   position: absolute;
   z-index: -1;
   inset: -6rem -2.5rem;
-  background: radial-gradient(ellipse closest-side at 62% 45%, #ffb85b55, #ffaf3b14 68%, transparent);
+  background: radial-gradient(ellipse at 66% 41%, #ffcf7c9c 0%, #eca2454d 34%, transparent 69%);
   opacity: 0;
-  transition: opacity 550ms ease-out;
+  transition: opacity 420ms ease-out;
   pointer-events: none;
   content: "";
 }
 
+.case:nth-of-type(even)::after {
+  background: radial-gradient(ellipse at 33% 44%, #ffcf7c9c 0%, #eca2454d 34%, transparent 70%);
+}
+
 .case[data-active]::after { opacity: 1; }
+
+.caseStain {
+  position: absolute;
+  z-index: -1;
+  left: -1rem;
+  top: -2.9rem;
+  width: clamp(7rem, 17vw, 14rem);
+  aspect-ratio: 1.36;
+  background:
+    radial-gradient(ellipse 28% 24% at 40% 49%, #4d1414b0 25%, #651d1c80 70%, transparent 96%),
+    radial-gradient(ellipse 21% 17% at 57% 56%, #5e191b85 44%, transparent 98%),
+    radial-gradient(ellipse 9% 8% at 67% 30%, #671d227d 39%, transparent 85%),
+    radial-gradient(ellipse 6% 5% at 81% 42%, #6a1b1d8f 25%, transparent 92%),
+    radial-gradient(ellipse 5% 3% at 74% 11%, #57161b85 33%, transparent 95%),
+    radial-gradient(ellipse 3% 4% at 91% 53%, #53151985 30%, transparent 87%),
+    radial-gradient(ellipse 3% 3% at 87% 20%, #5e191a70 22%, transparent 88%);
+  mix-blend-mode: multiply;
+  opacity: 0.64;
+  rotate: -22deg;
+  pointer-events: none;
+}
+
+.case:nth-of-type(even) .caseStain {
+  left: auto;
+  right: -0.6rem;
+  top: auto;
+  bottom: -2.7rem;
+  rotate: 156deg;
+}
+
+@keyframes bring-case-forward {
+  0% { transform: translate3d(0, 4.1rem, 0) scale(0.88); }
+  58% { transform: translate3d(var(--camera-drift, 2.2rem), -0.7rem, 0) scale(var(--camera-zoom, 1.105)); }
+  78% { transform: translate3d(var(--camera-drift, 2.2rem), -0.7rem, 0) scale(var(--camera-zoom, 1.105)); }
+  100% { transform: none; }
+}
+
+@keyframes cast-file-shadow {
+  0%, 100% { opacity: 0; }
+  55%, 78% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case:nth-of-type(even) { --camera-drift: -2.2rem; }
+
+  .case[data-active] .caseSheet { z-index: 2; }
+
+  .case[data-active] .casePaper {
+    transform-origin: 50% 22%;
+    animation: bring-case-forward 920ms cubic-bezier(0.22, 0.66, 0.28, 1) both;
+  }
+
+  .casePaper::after {
+    position: absolute;
+    inset: 0;
+    box-shadow: 0 1.65rem 2.7rem #1a0d08d9, 0 0.3rem 0.7rem #1a0d086b;
+    opacity: 0;
+    pointer-events: none;
+    content: "";
+  }
+
+  .case[data-active] .casePaper::after {
+    animation: cast-file-shadow 920ms ease-out both;
+  }
+
+  .case[data-active]::after {
+    transition-delay: 180ms;
+  }
+
+  @media (max-width: 700px) {
+    .case, .case:nth-of-type(even) { --camera-drift: 0rem; --camera-zoom: 1.045; }
+  }
+}
+
+@media (max-width: 700px) {
+  .case::after, .case:nth-of-type(even)::after {
+    inset: -4rem -1.45rem;
+    background: radial-gradient(ellipse at 50% 40%, #ffcf7c7d 0%, #eca24538 42%, transparent 70%);
+  }
+}
+
 
 .thread[data-tracing]::before {
   position: absolute;
@@ -416,8 +532,8 @@
 }
 
 @media (max-width: 767px) {
-  .caseIndex { top: 4.35rem; }
-  .case { scroll-margin-top: 8.9rem; }
+  .caseIndex { top: 4.35rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .case { scroll-margin-top: 11.65rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -609,4 +725,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .claimResult { transition: none; }
+}
+
+@media (min-width: 990px) {
+  .opening { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.4fr); }
+  .photoIndex { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.55rem 1.05rem; }
+  .indexCaption { font-size: clamp(0.9rem, 1.32vw, 1.15rem); }
+}
+
+@media (max-width: 767px) {
+  .claimExhibit { scroll-margin-top: 11.8rem; }
 }

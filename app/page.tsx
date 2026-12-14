@@ -7,12 +7,14 @@ import claimReady from "@/public/images/board/claim-ready.webp";
 import legacyGarage from "@/public/images/board/legacy-garage.webp";
 import steamStorefront from "@/public/images/board/steam-storefront.webp";
 import trackerStatus from "@/public/images/board/tracker-status.webp";
+import xrayAnalysis from "@/public/images/board/xray.webp";
+import nightRun from "@/public/images/board/night-run.webp";
 import styles from "./portfolio.module.css";
 
-const CASE_STUDIES = [
+const PROJECTS = [
   {
     id: "epf-claims",
-    slug: "/case-studies/epf-claims",
+    href: "/case-studies/epf-claims",
     name: "EPF Claims",
     photo: claimReady,
     photoAlt: "A member portal showing a Form 19 final settlement and the Submit claim action",
@@ -30,7 +32,7 @@ const CASE_STUDIES = [
   },
   {
     id: "real-racing-legacy",
-    slug: "/case-studies/real-racing-legacy",
+    href: "/case-studies/real-racing-legacy",
     name: "Real Racing 3",
     photo: legacyGarage,
     photoAlt: "The proposed Real Racing 3 Legacy Garage",
@@ -47,7 +49,7 @@ const CASE_STUDIES = [
   },
   {
     id: "steam-discovery",
-    slug: "/case-studies/steam-discovery",
+    href: "/case-studies/steam-discovery",
     name: "Steam Discovery",
     photo: steamStorefront,
     photoAlt: "A recreated Steam storefront comparing Elden Ring, Hollow Knight, and Cyberpunk 2077",
@@ -64,7 +66,7 @@ const CASE_STUDIES = [
   },
   {
     id: "job-tracker",
-    slug: "/case-studies/job-tracker",
+    href: "/case-studies/job-tracker",
     name: "Job Tracker",
     photo: trackerStatus,
     photoAlt: "The PRD’s status model from saved to applied, assessment, and interviewing",
@@ -78,6 +80,42 @@ const CASE_STUDIES = [
       { k: "Go / no-go gates", v: "3" },
     ],
     cta: "Read the PRD",
+  },
+  {
+    id: "xray-analysis",
+    href: "https://vishwaraj25.github.io/xray-fracture-detection/",
+    sourceHref: "https://github.com/vishwaraj25/xray-fracture-detection/tree/grouped-svm-pipeline",
+    name: "X-Ray Analyser",
+    photo: xrayAnalysis,
+    photoAlt: "X-ray images with Grad-CAM overlays from the experimental fracture detection model",
+    caption: "Model attention on sample X-rays",
+    subject: "Computer vision research",
+    title: "What does a fracture detector actually learn?",
+    dek: "An experimental X-ray classifier that compares a classical SVM with a fine-tuned ResNet-18, evaluates both against a metadata baseline, and uses Grad-CAM to inspect model attention.",
+    metrics: [
+      { k: "Baseline", v: "HOG + LBP / SVM" },
+      { k: "Image model", v: "ResNet-18" },
+      { k: "Web demo", v: "ONNX" },
+    ],
+    cta: "Open the X-Ray Analyser demo",
+  },
+  {
+    id: "night-run",
+    href: "https://vishwaraj25.itch.io/night-run",
+    sourceHref: "https://github.com/vishwaraj25/Night-run",
+    name: "Night Run",
+    photo: nightRun,
+    photoAlt: "Street combat in Night Run, a side-scrolling game set in a cyberpunk city",
+    caption: "Night Run gameplay",
+    subject: "Game development",
+    title: "A side-scrolling shooter set in a cyberpunk city",
+    dek: "A 2D Godot game with four weapons, a timed shield that reflects shots, and a mech boss. The project includes keyboard and touch controls.",
+    metrics: [
+      { k: "Engine", v: "Godot" },
+      { k: "Genre", v: "2D action" },
+      { k: "Controls", v: "Keyboard and touch" },
+    ],
+    cta: "Play Night Run on itch.io",
   },
 ];
 
@@ -114,8 +152,8 @@ export default function HomePage() {
           </div>
 
           <nav className={styles.photoIndex} aria-label="Find a case on the board">
-            {CASE_STUDIES.map((study) => (
-              <a key={study.slug} href={`#${study.id}`} className={styles.indexPhoto}>
+            {PROJECTS.map((study) => (
+              <a key={study.href} href={`#${study.id}`} className={styles.indexPhoto}>
                 <span className={styles.pin} data-thread-pin aria-hidden="true" />
                 <Image src={study.photo} alt="" unoptimized loading="eager" />
                 <span className={styles.indexCaption}>{study.name} <ArrowDown aria-hidden="true" size={15} /></span>
@@ -126,38 +164,50 @@ export default function HomePage() {
 
         <section id="work" className={styles.work} aria-labelledby="work-title">
           <h2 id="work-title" className={styles.boardHeading}>The case files</h2>
-          <CaseIndex studies={CASE_STUDIES.map(({ id, name }) => ({ id, name }))} />
-          {CASE_STUDIES.map((study, index) => (
+          <CaseIndex studies={PROJECTS.map(({ id, name }) => ({ id, name }))} />
+          {PROJECTS.map((study, index) => (
               <article id={study.id} key={study.id} data-board-case className={styles.case} aria-labelledby={`${study.id}-title`}>
+                <span className={styles.caseStain} aria-hidden="true" />
                 <div className={styles.caseSheet}>
                   <span className={styles.pin} data-thread-pin aria-hidden="true" />
-                  <p className={styles.caseLabel}>
-                    Case {String(index + 1).padStart(2, "0")} <span>{study.subject}</span>
-                  </p>
-                  <h3 id={`${study.id}-title`}>{study.name}</h3>
-                  <p className={styles.finding}>{study.title}</p>
-                  {"decision" in study ? (
-                    <dl className={styles.caseBrief}>
-                      <div><dt>What I found</dt><dd>{study.dek}</dd></div>
-                      <div><dt>What I’d change</dt><dd>{study.decision}</dd></div>
+                  <div className={styles.casePaper}>
+                    <p className={styles.caseLabel}>
+                      Case {String(index + 1).padStart(2, "0")} <span>{study.subject}</span>
+                    </p>
+                    <h3 id={`${study.id}-title`}>{study.name}</h3>
+                    <p className={styles.finding}>{study.title}</p>
+                    {"decision" in study ? (
+                      <dl className={styles.caseBrief}>
+                        <div><dt>What I found</dt><dd>{study.dek}</dd></div>
+                        <div><dt>What I’d change</dt><dd>{study.decision}</dd></div>
+                      </dl>
+                    ) : <p className={styles.caseBody}>{study.dek}</p>}
+                    <dl className={styles.metrics}>
+                      {study.metrics.map((metric) => (
+                        <div key={metric.k}>
+                          <dt>{metric.k}</dt>
+                          <dd>{metric.v}</dd>
+                        </div>
+                      ))}
                     </dl>
-                  ) : <p className={styles.caseBody}>{study.dek}</p>}
-                  <dl className={styles.metrics}>
-                    {study.metrics.map((metric) => (
-                      <div key={metric.k}>
-                        <dt>{metric.k}</dt>
-                        <dd>{metric.v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <Link href={study.slug} className={styles.textAction}>
-                    {study.cta} <ArrowRight aria-hidden="true" size={17} />
-                  </Link>
+                    <Link href={study.href} className={styles.textAction}>
+                      {study.cta} <ArrowRight aria-hidden="true" size={17} />
+                    </Link>
+                    {study.sourceHref && (
+                      <p className={styles.caseBody}><a href={study.sourceHref}>View {study.name} source on GitHub</a></p>
+                    )}
+                  </div>
                 </div>
                 {study.id === "epf-claims" ? (
                   <ClaimEvidencePreview />
                 ) : (
-                  <BoardPhoto image={study.photo} alt={study.photoAlt} caption={study.caption} caseHref={study.slug} />
+                  <BoardPhoto
+                    image={study.photo}
+                    alt={study.photoAlt}
+                    caption={study.caption}
+                    href={study.href}
+                    linkLabel={study.sourceHref ? study.cta : "Read the full case study"}
+                  />
                 )}
               </article>
           ))}

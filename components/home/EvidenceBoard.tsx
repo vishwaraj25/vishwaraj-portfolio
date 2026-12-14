@@ -6,7 +6,19 @@ import Link from "next/link";
 import { ArrowRight, Maximize2, X } from "lucide-react";
 import styles from "@/app/portfolio.module.css";
 
-export function BoardPhoto({ image, alt, caption, caseHref }: { image: StaticImageData; alt: string; caption: string; caseHref: string }) {
+export function BoardPhoto({
+  image,
+  alt,
+  caption,
+  href,
+  linkLabel,
+}: {
+  image: StaticImageData;
+  alt: string;
+  caption: string;
+  href: string;
+  linkLabel: string;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
 
   return (
@@ -27,8 +39,8 @@ export function BoardPhoto({ image, alt, caption, caseHref }: { image: StaticIma
           <Image src={image} alt={alt} unoptimized loading="lazy" />
           <div className={styles.lightboxCaption}>
             <p>{caption}</p>
-            <Link href={caseHref} onClick={() => dialog.current?.close()} className={styles.textAction}>
-              Read the full case study <ArrowRight size={17} aria-hidden="true" />
+            <Link href={href} onClick={() => dialog.current?.close()} className={styles.textAction}>
+              {linkLabel} <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </div>
